@@ -17,7 +17,7 @@
     document.addEventListener('click',function(e){
       var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;
       var h=a.getAttribute('href'), channel=/^https:\/\/wa\.me\/(?!c\/)/i.test(h)?'whatsapp':/^tel:/i.test(h)?'phone':/^mailto:/i.test(h)?'email':null;
-      if(channel&&choice()==='yes')window.gtag('event','contact_click',{contact_channel:channel});
+      if(channel&&choice()==='yes')window.gtag('event','contact_click',{contact_channel:channel,service:document.body.dataset.service||'home',placement:a.dataset.placement||'site'});
     },true);
   }
   if(choice()==='yes')start();
@@ -35,7 +35,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Paolo Musetti | Performer, mentalismo e spettacoli per eventi</title>
-  <meta name="description" content="Paolo Musetti è performer e autore: mentalismo, magia close-up, Bubble Experience e tarocchi per eventi privati, wedding, aziende e teatri.">
+  <meta name="description" content="Paolo Musetti: spettacoli di magia, mentalismo e Bubble Experience per matrimoni, feste private e aziende a Roma e nel Lazio. Richiedi disponibilità.">
   <link rel="canonical" href="https://musettishow.it/">
   <meta property="og:title" content="Paolo Musetti | Performer e spettacoli per eventi">
   <meta property="og:description" content="Mentalismo, magia close-up, Bubble Experience e tarocchi per eventi privati, wedding, aziende e teatri.">
@@ -989,15 +989,99 @@
     @media(max-width:720px){
       .hero h1 .claim{font-size:clamp(1rem,5.5vw,2.25rem);line-height:1.15}
     }
+.hero h1 .claim > span{white-space:normal}
+    .hero h1 .claim{font-size:clamp(1.6rem,3vw,2.7rem);line-height:1.13}
+    .service-link{color:var(--gold2);text-decoration:underline;text-underline-offset:3px;font-size:.88rem;font-weight:700;margin-top:8px}
+    :focus-visible{outline:2px solid var(--gold2);outline-offset:3px}
+    .hero-actions .btn{min-height:48px}
+    @media(max-width:720px){.hero h1 .claim{font-size:clamp(1.5rem,7vw,2.2rem)}}
+  
+/* Editorial finish and compact mobile layout */
+:root{--gold:#c7a46a;--gold2:#e8c98c}
+body{background:#080f18}
+.topbar{background:rgba(8,15,24,.96)}
+.logo{letter-spacing:.075em}
+.hero-copy{border-color:rgba(232,201,140,.22);background:linear-gradient(125deg,rgba(8,15,24,.78),rgba(8,15,24,.42))}
+.hero h1 .claim{font-family:Georgia,'Times New Roman',serif;font-weight:400;letter-spacing:-.025em}
+.hero h1 .claim>span{white-space:normal}
+.btn{transition:background .18s ease,border-color .18s ease,transform .18s ease}
+.btn.dark:hover,.service-link:hover{color:var(--gold2);border-color:var(--gold)}
+.section{padding:30px 0}
+.card{border-radius:12px;overflow:hidden}
+.card-caption{border-top-color:rgba(232,201,140,.18)}
+.contexts,.final,.about,.why,.showreel,.experiences{border-color:rgba(232,201,140,.16)}
+@media(max-width:980px){
+  .nav{min-height:60px}
+  .mobile-panel.open{display:block}
+  .mobile-panel .wrap{padding:4px 0 10px}
+  .mobile-panel a{min-height:44px}
+}
+@media(min-width:981px){.mobile-panel{display:none!important}}
+@media(max-width:720px){
+  .wrap{width:calc(100% - 28px)}
+  .section{padding:22px 0}
+  .nav{min-height:56px;gap:8px}
+  .logo{font-size:.98rem;line-height:1.15}
+  .logo small{display:block;font-size:.57rem;letter-spacing:.10em;margin-top:3px}
+  .menu-btn{width:44px;height:44px}
+  .hero,.hero-inner{min-height:0}
+  .hero-inner{padding:20px 0;align-items:flex-end}
+  .hero{background-position:60% center}
+  .hero-copy{width:100%;padding:16px 15px;border-radius:14px}
+  .hero h1{font-size:clamp(2rem,9vw,3.2rem);line-height:1;margin-bottom:10px}
+  .hero h1 .name{font-size:.68em;margin-bottom:8px}
+  .hero h1 .claim{font-size:clamp(1.35rem,6.1vw,2rem);line-height:1.12}
+  .hero p{font-size:.95rem;line-height:1.42;margin-bottom:14px}
+  .hero-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .hero-actions .btn{min-height:44px;padding:8px 9px;font-size:.84rem;text-align:center}
+  .center-title{margin-bottom:12px;line-height:1.35}
+  .cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .card-media{height:clamp(120px,38vw,240px);min-height:0}
+  .card-caption{min-height:62px;padding:8px 5px}
+  .card h3{font-size:.8rem;line-height:1.2}
+  .card-bottom,.service-link{font-size:.66rem}
+  .service-link{margin-top:5px}
+  .catalog-row{margin-top:12px}
+  .catalog-link{padding:8px 12px;text-align:center}
+  .contexts{padding:18px 0}
+  .contexts-title{margin-bottom:8px}
+  .contexts-description{margin-bottom:12px}
+  .context-choice{min-height:54px}
+  .context svg{width:22px;height:22px}
+  .context-action{margin-top:10px}
+  .showreel{padding:22px 0}
+  .showreel-grid{gap:12px}
+  .showreel h2{font-size:clamp(1.35rem,6vw,2rem)}
+  .showreel .eyebrow{margin-bottom:5px}
+  .why-title{margin-bottom:12px}
+  .why-item{padding:12px 8px}
+  .why-icon{font-size:1.3rem;margin-bottom:5px}
+  .why-item h3{margin-bottom:4px}
+  .about-photo{min-height:180px;background-position:center 35%}
+  .about-copy{padding:18px 16px}
+  .about-copy h2{font-size:1.6rem;margin-bottom:8px}
+  .about-copy p{font-size:.95rem}
+  .credits{padding:14px 0}
+  .credits-sub{margin-bottom:8px}
+  .credit{min-height:48px}
+  .final{min-height:0}
+  .final-inner{padding:20px 0}
+  .final h2{font-size:1.7rem;margin-bottom:8px}
+  .final p{margin-bottom:12px}
+  footer{padding-top:14px}
+  .sticky-wa{right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px))}
+}
+@media(max-width:360px){.hero-actions{grid-template-columns:1fr}.cards{gap:6px}}
+
 </style>
 </head>
 
-<body>
+<body data-service="home">
   <header class="topbar">
     <div class="wrap nav">
       <a class="logo" href="#top">
         PAOLO MUSETTI
-        <small>Autore · Performer</small>
+        <small>Artista · Performer</small>
       </a>
 
       <nav class="navlinks" aria-label="Navigazione principale">
@@ -1026,15 +1110,14 @@
         <div class="hero-copy">
           <h1>
             <span class="name">PAOLO MUSETTI</span>
-            <span class="claim"><span>CREO STUPORE</span><span>IN FORME DIVERSE</span></span>
+            <span class="claim"><span>Magia e mentalismo</span><span>per eventi a Roma</span></span>
           </h1>
           <p>
-            Mentalismo, magia close-up, Bubble Experience e Tarocchi per creare momenti
-            che sorprendono, coinvolgono e restano.
+            Spettacoli per matrimoni, feste private e aziende a Roma e nel Lazio. Oltre 40 anni di esperienza tra teatro, TV ed eventi dal vivo.
           </p>
           <div class="hero-actions">
-            <a class="btn" href="#esperienze">Scopri le esperienze ↓</a>
-            <a class="btn wa js-wa" data-topic="Vorrei verificare la disponibilità per il mio evento" href="#">Verifica disponibilità</a>
+            <a class="btn wa js-wa" data-placement="hero" data-topic="Disponibilità per un evento" href="https://wa.me/393282924284">Scrivimi su WhatsApp</a>
+            <a class="btn dark" data-placement="hero" href="tel:+393282924284">Chiama Paolo</a>
           </div>
         </div>
       </div>
@@ -1052,6 +1135,7 @@
             <div class="card-caption">
               <h3>Mentalismo</h3>
               <div class="card-bottom">Guarda il video</div>
+              <a class="service-link" href="/mentalismo-per-eventi-roma.html">Scopri il mentalismo →</a>
             </div>
           </article>
 
@@ -1062,6 +1146,7 @@
             <div class="card-caption">
               <h3>Magia close-up</h3>
               <div class="card-bottom">Guarda il video</div>
+              <a class="service-link" href="/magia-per-eventi-roma.html">Scopri la magia per eventi →</a>
             </div>
           </article>
 
@@ -1216,7 +1301,8 @@
         <div class="eyebrow">Che cosa vuoi far accadere al tuo evento?</div>
         <h2>Raccontami il pubblico, il luogo e l’occasione.</h2>
         <p>Troveremo l’esperienza più adatta.</p>
-        <a class="btn wa js-wa" data-topic="Vorrei raccontarti il mio evento" href="#">Scrivimi su WhatsApp</a>
+        <a class="btn wa js-wa" data-placement="footer" data-topic="Vorrei raccontarti il mio evento" href="https://wa.me/393282924284">Scrivimi su WhatsApp</a>
+        <p style="margin-top:14px"><a class="btn dark" data-placement="footer" href="tel:+393282924284">Chiama Paolo</a></p>
         <div class="catalog-small">
           Preferisci vedere prima le proposte? <a href="https://wa.me/c/393282924284" target="_blank" rel="noopener">Apri il catalogo WhatsApp</a>
         </div>
@@ -1276,6 +1362,7 @@
     }
 
     document.querySelectorAll(".js-wa").forEach(link=>{
+      link.href = waUrl(link.dataset.topic || "");
       link.addEventListener("click", e=>{
         if(!WHATSAPP_NUMBER){
           e.preventDefault();
