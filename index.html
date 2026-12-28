@@ -1211,7 +1211,7 @@ body{background:#080f18}
         <div class="context-action">
           <span id="occasionSelected" class="context-selected" aria-live="polite">Hai scelto: Wedding</span>
           <a id="occasionWhatsapp" class="btn wa" href="https://wa.me/393282924284" target="_blank" rel="noopener">
-            Chiedi un suggerimento a Paolo
+            Richiedi disponibilità su WhatsApp
           </a>
         </div>
       </div>
@@ -1388,7 +1388,7 @@ body{background:#080f18}
       });
       occasionSelected.textContent = "Hai scelto: " + occasion;
       const message = "Ciao Paolo, sto organizzando un evento di tipo: " + occasion +
-        ". Vorrei un tuo suggerimento sull'esperienza più adatta.\\n\\nData: \\nLuogo: \\nNumero indicativo di ospiti: ";
+        ". Vorrei conoscere la disponibilità e ricevere un preventivo per il mio evento.\\n\\nData: \\nLuogo: \\nNumero indicativo di ospiti: ";
       occasionWhatsapp.href = "https://wa.me/393282924284?text=" + encodeURIComponent(message);
     }
     occasionChoices.forEach(choice=>choice.addEventListener("click",()=>selectOccasion(choice)));
