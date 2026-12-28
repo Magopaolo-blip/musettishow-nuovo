@@ -17,7 +17,7 @@
     document.addEventListener('click',function(e){
       var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;
       var h=a.getAttribute('href'), channel=/^https:\/\/wa\.me\/(?!c\/)/i.test(h)?'whatsapp':/^tel:/i.test(h)?'phone':/^mailto:/i.test(h)?'email':null;
-      if(channel&&choice()==='yes')window.gtag('event','contact_click',{contact_channel:channel});
+      if(channel&&choice()==='yes')window.gtag('event','contact_click',{contact_channel:channel,service:document.body.dataset.service||'home',placement:a.dataset.placement||'site'});
     },true);
   }
   if(choice()==='yes')start();
@@ -35,7 +35,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Paolo Musetti | Performer, mentalismo e spettacoli per eventi</title>
-  <meta name="description" content="Paolo Musetti è performer e autore: mentalismo, magia close-up, Bubble Experience e tarocchi per eventi privati, wedding, aziende e teatri.">
+  <meta name="description" content="Paolo Musetti: spettacoli di magia, mentalismo e Bubble Experience per matrimoni, feste private e aziende a Roma e nel Lazio. Richiedi disponibilità.">
   <link rel="canonical" href="https://musettishow.it/">
   <meta property="og:title" content="Paolo Musetti | Performer e spettacoli per eventi">
   <meta property="og:description" content="Mentalismo, magia close-up, Bubble Experience e tarocchi per eventi privati, wedding, aziende e teatri.">
@@ -989,10 +989,16 @@
     @media(max-width:720px){
       .hero h1 .claim{font-size:clamp(1rem,5.5vw,2.25rem);line-height:1.15}
     }
-</style>
+.hero h1 .claim > span{white-space:normal}
+    .hero h1 .claim{font-size:clamp(1.6rem,3vw,2.7rem);line-height:1.13}
+    .service-link{color:var(--gold2);text-decoration:underline;text-underline-offset:3px;font-size:.88rem;font-weight:700;margin-top:8px}
+    :focus-visible{outline:2px solid var(--gold2);outline-offset:3px}
+    .hero-actions .btn{min-height:48px}
+    @media(max-width:720px){.hero h1 .claim{font-size:clamp(1.5rem,7vw,2.2rem)}}
+  </style>
 </head>
 
-<body>
+<body data-service="home">
   <header class="topbar">
     <div class="wrap nav">
       <a class="logo" href="#top">
@@ -1026,15 +1032,14 @@
         <div class="hero-copy">
           <h1>
             <span class="name">PAOLO MUSETTI</span>
-            <span class="claim"><span>CREO STUPORE</span><span>IN FORME DIVERSE</span></span>
+            <span class="claim"><span>Magia e mentalismo</span><span>per eventi a Roma</span></span>
           </h1>
           <p>
-            Mentalismo, magia close-up, Bubble Experience e Tarocchi per creare momenti
-            che sorprendono, coinvolgono e restano.
+            Spettacoli per matrimoni, feste private e aziende a Roma e nel Lazio. Oltre 40 anni di esperienza tra teatro, TV ed eventi dal vivo.
           </p>
           <div class="hero-actions">
-            <a class="btn" href="#esperienze">Scopri le esperienze ↓</a>
-            <a class="btn wa js-wa" data-topic="Vorrei verificare la disponibilità per il mio evento" href="#">Verifica disponibilità</a>
+            <a class="btn wa js-wa" data-placement="hero" data-topic="Disponibilità per un evento" href="https://wa.me/393282924284">Scrivimi su WhatsApp</a>
+            <a class="btn dark" data-placement="hero" href="tel:+393282924284">Chiama Paolo</a>
           </div>
         </div>
       </div>
@@ -1052,6 +1057,7 @@
             <div class="card-caption">
               <h3>Mentalismo</h3>
               <div class="card-bottom">Guarda il video</div>
+              <a class="service-link" href="/mentalismo-per-eventi-roma.html">Scopri il mentalismo →</a>
             </div>
           </article>
 
@@ -1062,6 +1068,7 @@
             <div class="card-caption">
               <h3>Magia close-up</h3>
               <div class="card-bottom">Guarda il video</div>
+              <a class="service-link" href="/magia-per-eventi-roma.html">Scopri la magia per eventi →</a>
             </div>
           </article>
 
@@ -1216,7 +1223,8 @@
         <div class="eyebrow">Che cosa vuoi far accadere al tuo evento?</div>
         <h2>Raccontami il pubblico, il luogo e l’occasione.</h2>
         <p>Troveremo l’esperienza più adatta.</p>
-        <a class="btn wa js-wa" data-topic="Vorrei raccontarti il mio evento" href="#">Scrivimi su WhatsApp</a>
+        <a class="btn wa js-wa" data-placement="footer" data-topic="Vorrei raccontarti il mio evento" href="https://wa.me/393282924284">Scrivimi su WhatsApp</a>
+        <p style="margin-top:14px"><a class="btn dark" data-placement="footer" href="tel:+393282924284">Chiama Paolo</a></p>
         <div class="catalog-small">
           Preferisci vedere prima le proposte? <a href="https://wa.me/c/393282924284" target="_blank" rel="noopener">Apri il catalogo WhatsApp</a>
         </div>
@@ -1276,6 +1284,7 @@
     }
 
     document.querySelectorAll(".js-wa").forEach(link=>{
+      link.href = waUrl(link.dataset.topic || "");
       link.addEventListener("click", e=>{
         if(!WHATSAPP_NUMBER){
           e.preventDefault();
