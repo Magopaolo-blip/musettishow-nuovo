@@ -1179,44 +1179,6 @@ body{background:#080f18}
       </div>
     </section>
 
-    <section class="contexts" id="occasioni" aria-labelledby="contextsHeading">
-      <div class="wrap">
-        <div class="contexts-title" id="contextsHeading">Per ogni occasione</div>
-        <p class="contexts-intro">Ogni evento ha il suo stupore.</p>
-        <p class="contexts-description">Scegli l'occasione e raccontami cosa stai organizzando. Ti suggerirò l'esperienza più adatta.</p>
-
-        <div class="context-grid" role="group" aria-label="Scegli il tipo di evento">
-          <button class="context context-choice" type="button" data-occasion="Eventi privati" aria-pressed="false">
-            <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="18" cy="18" r="6"/><circle cx="30" cy="18" r="6"/><path d="M8 38c2-8 8-12 16-12s14 4 16 12"/></svg>
-            Eventi privati
-          </button>
-          <button class="context context-choice is-selected" type="button" data-occasion="Wedding" aria-pressed="true">
-            <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="19" cy="24" r="10"/><circle cx="29" cy="24" r="10"/></svg>
-            Wedding
-          </button>
-          <button class="context context-choice" type="button" data-occasion="Corporate" aria-pressed="false">
-            <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M10 38V16h12v22M26 38V8h12v30M14 21h4M14 27h4M30 14h4M30 20h4M30 26h4"/></svg>
-            Corporate
-          </button>
-          <button class="context context-choice" type="button" data-occasion="Location" aria-pressed="false">
-            <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M12 12l10 14M36 12L26 26M17 38l5-12M31 38l-5-12"/></svg>
-            Location
-          </button>
-          <button class="context context-choice" type="button" data-occasion="Teatri" aria-pressed="false">
-            <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 10h32v28H8z"/><path d="M8 18h32M16 38V18M32 38V18"/></svg>
-            Teatri
-          </button>
-        </div>
-
-        <div class="context-action">
-          <span id="occasionSelected" class="context-selected" aria-live="polite">Hai scelto: Wedding</span>
-          <a id="occasionWhatsapp" class="btn wa" href="https://wa.me/393282924284" target="_blank" rel="noopener">
-            Richiedi disponibilità su WhatsApp
-          </a>
-        </div>
-      </div>
-    </section>
-
     <section class="section showreel" id="showreel">
       <div class="wrap showreel-grid">
         <div>
@@ -1374,25 +1336,6 @@ body{background:#080f18}
         link.rel = "noopener";
       });
     });
-
-    // Il cliente sceglie l'occasione: il link viene aggiornato prima del clic.
-    const occasionChoices = [...document.querySelectorAll(".context-choice")];
-    const occasionWhatsapp = document.getElementById("occasionWhatsapp");
-    const occasionSelected = document.getElementById("occasionSelected");
-    function selectOccasion(choice){
-      const occasion = choice.dataset.occasion;
-      occasionChoices.forEach(item=>{
-        const selected = item === choice;
-        item.classList.toggle("is-selected",selected);
-        item.setAttribute("aria-pressed",String(selected));
-      });
-      occasionSelected.textContent = "Hai scelto: " + occasion;
-      const message = "Ciao Paolo, sto organizzando un evento di tipo: " + occasion +
-        ". Vorrei conoscere la disponibilità e ricevere un preventivo per il mio evento.\\n\\nData: \\nLuogo: \\nNumero indicativo di ospiti: ";
-      occasionWhatsapp.href = "https://wa.me/393282924284?text=" + encodeURIComponent(message);
-    }
-    occasionChoices.forEach(choice=>choice.addEventListener("click",()=>selectOccasion(choice)));
-    selectOccasion(occasionChoices.find(choice=>choice.getAttribute("aria-pressed")==="true") || occasionChoices[0]);
 
     const menuBtn = document.getElementById("menuBtn");
     const mobileMenu = document.getElementById("mobileMenu");
